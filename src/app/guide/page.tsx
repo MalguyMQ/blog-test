@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import CategoryPage from "@/components/CategoryPage";
 import { getArticlesByCategory } from "@/lib/queries";
+import { buildCategoryMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Guides",
-  description:
-    "Watch orders, beginner guides, and curated recommendations for romance anime fans.",
-};
+export const metadata = buildCategoryMetadata(
+  "guide",
+  "Guides",
+  "Watch orders, beginner guides, and curated recommendations for romance anime fans."
+);
 
 export default async function GuidePage({
   searchParams,

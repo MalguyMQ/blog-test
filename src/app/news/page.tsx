@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import CategoryPage from "@/components/CategoryPage";
 import { getArticlesByCategory } from "@/lib/queries";
+import { buildCategoryMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "News",
-  description:
-    "The latest announcements, release dates, and industry news in the romance anime world.",
-};
+export const metadata = buildCategoryMetadata(
+  "news",
+  "News",
+  "The latest announcements, release dates, and industry news in the romance anime world."
+);
 
 export default async function NewsPage({
   searchParams,

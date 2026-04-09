@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import CategoryPage from "@/components/CategoryPage";
 import { getArticlesByCategory } from "@/lib/queries";
+import { buildCategoryMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Reviews",
-  description:
-    "In-depth reviews of romance anime films and series. Honest takes, no spoilers.",
-};
+export const metadata = buildCategoryMetadata(
+  "review",
+  "Reviews",
+  "In-depth reviews of romance anime films and series. Honest takes, no spoilers."
+);
 
 export default async function ReviewPage({
   searchParams,

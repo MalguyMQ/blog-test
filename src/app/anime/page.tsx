@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import CategoryPage from "@/components/CategoryPage";
 import { getArticlesByCategory } from "@/lib/queries";
+import { buildCategoryMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Anime",
-  description:
-    "Discover the best romance anime series, seasonal picks, and deep dives into the genre.",
-};
+export const metadata = buildCategoryMetadata(
+  "anime",
+  "Anime",
+  "Discover the best romance anime series, seasonal picks, and deep dives into the genre."
+);
 
 export default async function AnimePage({
   searchParams,

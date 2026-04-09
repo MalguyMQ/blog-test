@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ArticlePage from "@/components/ArticlePage";
 import { getArticleBySlug, getAllArticleSlugs } from "@/lib/queries";
+import { buildArticleMetadata, articleJsonLd, articleBreadcrumbs } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const slugs = await getAllArticleSlugs();
@@ -18,10 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = await getArticleBySlug(slug, "guide");
   if (!article) return { title: "Not Found" };
-  return {
-    title: article.title,
-    description: article.excerpt,
-  };
+  return buildArticleMetadata(article);
 }
 
 export default async function GuideArticlePage({
@@ -32,5 +30,17 @@ export default async function GuideArticlePage({
   const { slug } = await params;
   const article = await getArticleBySlug(slug, "guide");
   if (!article) notFound();
-  return <ArticlePage article={article} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(article)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleBreadcrumbs(article)) }}
+      />
+      <ArticlePage article={article} />
+    </>
+  );
 }
