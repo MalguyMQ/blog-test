@@ -71,7 +71,7 @@ export default function CategoryPage({
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
             <Link
               key={p}
-              href={`/${category}?page=${p}`}
+              href={p === 1 ? `/${category}` : `/${category}/page/${p}`}
               className={`w-10 h-10 flex items-center justify-center rounded-full text-sm font-medium transition-colors ${
                 p === page
                   ? "bg-pink-500 text-white"

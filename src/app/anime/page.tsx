@@ -8,21 +8,15 @@ export const metadata = buildCategoryMetadata(
   "Discover the best romance anime series, seasonal picks, and deep dives into the genre."
 );
 
-export default async function AnimePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>
-}) {
-  const { page: pageStr } = await searchParams;
-  const page = Math.max(1, parseInt(pageStr || "1", 10) || 1);
-  const { articles, total } = await getArticlesByCategory("anime", page);
+export default async function AnimePage() {
+  const { articles, total } = await getArticlesByCategory("anime", 1);
 
   return (
     <CategoryPage
       category="anime"
       articles={articles}
       total={total}
-      page={page}
+      page={1}
     />
   );
 }

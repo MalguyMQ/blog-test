@@ -8,21 +8,15 @@ export const metadata = buildCategoryMetadata(
   "Watch orders, beginner guides, and curated recommendations for romance anime fans."
 );
 
-export default async function GuidePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>
-}) {
-  const { page: pageStr } = await searchParams;
-  const page = Math.max(1, parseInt(pageStr || "1", 10) || 1);
-  const { articles, total } = await getArticlesByCategory("guide", page);
+export default async function GuidePage() {
+  const { articles, total } = await getArticlesByCategory("guide", 1);
 
   return (
     <CategoryPage
       category="guide"
       articles={articles}
       total={total}
-      page={page}
+      page={1}
     />
   );
 }

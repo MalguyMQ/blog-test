@@ -19,6 +19,8 @@ export interface Article {
   body: PortableTextBlock[];
   relatedArticles?: ArticleCard[];
   featured?: boolean;
+  shortcatAnimeId?: string;
+  shortcatUpcoming?: boolean;
 }
 
 export interface ArticleCard {

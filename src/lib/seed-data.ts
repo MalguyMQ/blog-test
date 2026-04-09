@@ -89,6 +89,7 @@ export const seedArticles: Article[] = [
     tags: ["spring 2026", "seasonal", "recommendations"],
     body: sampleBody,
     featured: true,
+    shortcatAnimeId: "tonikawa",
   },
   {
     _id: "2",
@@ -100,9 +101,11 @@ export const seedArticles: Article[] = [
     heroImage: "/images/placeholder-hero.jpg",
     author: { name: "Hiro Nakamura", slug: "hiro-nakamura" },
     publishedAt: "2026-04-07T14:00:00Z",
-    tags: ["my happy marriage", "season 3", "news"],
+    tags: ["my happy marriage", "season 3", "news", "upcoming"],
     body: sampleBody,
     featured: true,
+    shortcatAnimeId: "my-happy-marriage",
+    shortcatUpcoming: true,
   },
   {
     _id: "3",
@@ -116,6 +119,7 @@ export const seedArticles: Article[] = [
     publishedAt: "2026-04-06T09:00:00Z",
     tags: ["horimiya", "watch guide", "rewatch"],
     body: sampleBody,
+    shortcatAnimeId: "horimiya",
   },
   {
     _id: "4",
@@ -143,6 +147,7 @@ export const seedArticles: Article[] = [
     publishedAt: "2026-04-04T16:00:00Z",
     tags: ["short anime", "recommendations", "shortcat"],
     body: sampleBody,
+    shortcatAnimeId: "short-romance-collection",
   },
   {
     _id: "6",
@@ -199,6 +204,6 @@ export const seedArticles: Article[] = [
 ];
 
 export function getArticleCard(article: Article): ArticleCard {
-  const { body, relatedArticles, featured, ...card } = article;
+  const { body, relatedArticles, featured, shortcatAnimeId, shortcatUpcoming, ...card } = article;
   return card;
 }

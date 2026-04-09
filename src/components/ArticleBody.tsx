@@ -48,11 +48,49 @@ const components = {
   },
 };
 
-export default function ArticleBody({ body }: { body: PortableTextBlock[] }) {
+export default function ArticleBody({
+  body,
+  inlineCta,
+}: {
+  body: PortableTextBlock[];
+  inlineCta?: React.ReactNode;
+}) {
+  if (!inlineCta) {
+    return (
+      <div className="prose-custom max-w-none">
+        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+        <PortableText value={body as any} components={components as any} />
+      </div>
+    );
+  }
+
+  // Insert inline CTA after the 2nd paragraph
+  let paragraphCount = 0;
+  let insertIndex = -1;
+  for (let i = 0; i < body.length; i++) {
+    if (body[i].style === "normal" || !body[i].style) {
+      paragraphCount++;
+      if (paragraphCount === 2) {
+        insertIndex = i + 1;
+        break;
+      }
+    }
+  }
+
+  if (insertIndex === -1) {
+    insertIndex = body.length;
+  }
+
+  const before = body.slice(0, insertIndex);
+  const after = body.slice(insertIndex);
+
   return (
     <div className="prose-custom max-w-none">
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-      <PortableText value={body as any} components={components as any} />
+      <PortableText value={before as any} components={components as any} />
+      {inlineCta}
+      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+      <PortableText value={after as any} components={components as any} />
     </div>
   );
 }

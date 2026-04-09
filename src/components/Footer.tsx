@@ -71,7 +71,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-gray-200 text-center text-xs text-gray-400">
-          &copy; {new Date().getFullYear()} SortieManga. All rights reserved.
+          &copy; 2026 SortieManga. All rights reserved.
         </div>
       </div>
     </footer>

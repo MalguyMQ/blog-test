@@ -1,3 +1,4 @@
+import { cacheLife, cacheTag } from "next/cache";
 import { sanityClient } from "./sanity";
 import type { Article, ArticleCard, Category } from "./types";
 import { seedArticles, getArticleCard } from "./seed-data";
@@ -5,6 +6,10 @@ import { seedArticles, getArticleCard } from "./seed-data";
 const USE_SEED_DATA = !process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || process.env.NEXT_PUBLIC_SANITY_PROJECT_ID === "placeholder";
 
 export async function getLatestArticles(limit = 10): Promise<ArticleCard[]> {
+  "use cache";
+  cacheLife("blog");
+  cacheTag("articles", "latest");
+
   if (USE_SEED_DATA) {
     return seedArticles.slice(0, limit).map(getArticleCard);
   }
@@ -21,6 +26,10 @@ export async function getLatestArticles(limit = 10): Promise<ArticleCard[]> {
 }
 
 export async function getFeaturedArticles(): Promise<ArticleCard[]> {
+  "use cache";
+  cacheLife("blog");
+  cacheTag("articles", "featured");
+
   if (USE_SEED_DATA) {
     return seedArticles.filter((a) => a.featured).map(getArticleCard);
   }
@@ -40,6 +49,10 @@ export async function getArticlesByCategory(
   page = 1,
   perPage = 9
 ): Promise<{ articles: ArticleCard[]; total: number }> {
+  "use cache";
+  cacheLife("blog");
+  cacheTag("articles", `category-${category}`);
+
   if (USE_SEED_DATA) {
     const filtered = seedArticles.filter((a) => a.category === category);
     const start = (page - 1) * perPage;
@@ -75,6 +88,10 @@ export async function getArticleBySlug(
   slug: string,
   category: Category
 ): Promise<Article | null> {
+  "use cache";
+  cacheLife("blog");
+  cacheTag("articles", `article-${category}-${slug}`);
+
   if (USE_SEED_DATA) {
     return (
       seedArticles.find((a) => a.slug === slug && a.category === category) ??
@@ -102,6 +119,10 @@ export async function getArticleBySlug(
 export async function getAllArticleSlugs(): Promise<
   Array<{ slug: string; category: Category }>
 > {
+  "use cache";
+  cacheLife("blog");
+  cacheTag("articles", "slugs");
+
   if (USE_SEED_DATA) {
     return seedArticles.map((a) => ({ slug: a.slug, category: a.category }));
   }
@@ -109,4 +130,24 @@ export async function getAllArticleSlugs(): Promise<
   return sanityClient.fetch(
     `*[_type == "article"] { "slug": slug.current, category }`
   );
+}
+
+export async function getCategoryPageCount(
+  category: Category,
+  perPage = 9
+): Promise<number> {
+  "use cache";
+  cacheLife("blog");
+  cacheTag("articles", `category-${category}-count`);
+
+  if (USE_SEED_DATA) {
+    const filtered = seedArticles.filter((a) => a.category === category);
+    return Math.ceil(filtered.length / perPage);
+  }
+
+  const total = await sanityClient.fetch(
+    `count(*[_type == "article" && category == $category])`,
+    { category }
+  );
+  return Math.ceil(total / perPage);
 }

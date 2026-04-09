@@ -8,21 +8,15 @@ export const metadata = buildCategoryMetadata(
   "In-depth reviews of romance anime films and series. Honest takes, no spoilers."
 );
 
-export default async function ReviewPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>
-}) {
-  const { page: pageStr } = await searchParams;
-  const page = Math.max(1, parseInt(pageStr || "1", 10) || 1);
-  const { articles, total } = await getArticlesByCategory("review", page);
+export default async function ReviewPage() {
+  const { articles, total } = await getArticlesByCategory("review", 1);
 
   return (
     <CategoryPage
       category="review"
       articles={articles}
       total={total}
-      page={page}
+      page={1}
     />
   );
 }

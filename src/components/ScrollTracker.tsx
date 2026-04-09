@@ -9,7 +9,7 @@ interface ScrollTrackerProps {
 
 export default function ScrollTracker({ articleSlug }: ScrollTrackerProps) {
   const firedRef = useRef(new Set<number>());
-  const startTimeRef = useRef(Date.now());
+  const startTimeRef = useRef(0);
 
   useEffect(() => {
     firedRef.current = new Set();
