@@ -1,7 +1,12 @@
 import Link from "next/link";
 import ArticleBody from "@/components/ArticleBody";
 import ArticleCard from "@/components/ArticleCard";
-import ShortcatBanner from "@/components/ShortcatBanner";
+import DownloadBanner from "@/components/cta/DownloadBanner";
+import AnimeDeepLink from "@/components/cta/AnimeDeepLink";
+import WatchlistButton from "@/components/cta/WatchlistButton";
+import NotifyButton from "@/components/cta/NotifyButton";
+import SmartBanner from "@/components/cta/SmartBanner";
+import ScrollTracker from "@/components/ScrollTracker";
 import type { Article, Category } from "@/lib/types";
 
 const categoryLabels: Record<Category, string> = {
@@ -17,6 +22,12 @@ export default function ArticlePage({ article }: { article: Article }) {
     day: "numeric",
     year: "numeric",
   });
+
+  const hasAnime = !!article.shortcatAnimeId;
+  const isUpcoming =
+    article.shortcatUpcoming ||
+    article.tags.some((t) => t === "upcoming" || t === "new-season");
+  const animeTitle = article.title.split(":")[0].trim();
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
@@ -70,9 +81,21 @@ export default function ArticlePage({ article }: { article: Article }) {
         </div>
       </header>
 
-      {/* Article Body */}
+      {/* Article Body with inline CTA */}
       <article className="mb-12">
-        <ArticleBody body={article.body} />
+        <ArticleBody
+          body={article.body}
+          inlineCta={
+            hasAnime ? (
+              <AnimeDeepLink
+                animeSlug={article.shortcatAnimeId!}
+                animeTitle={animeTitle}
+                articleSlug={article.slug}
+                placement="inline"
+              />
+            ) : undefined
+          }
+        />
       </article>
 
       {/* Tags */}
@@ -89,10 +112,41 @@ export default function ArticlePage({ article }: { article: Article }) {
         </div>
       )}
 
-      {/* Shortcat CTA */}
-      <div className="mb-12">
-        <ShortcatBanner />
+      {/* Post-article CTAs */}
+      <div className="mb-12 space-y-4">
+        {hasAnime && (
+          <AnimeDeepLink
+            animeSlug={article.shortcatAnimeId!}
+            animeTitle={animeTitle}
+            articleSlug={article.slug}
+            placement="post_article"
+          />
+        )}
+        <div className="flex flex-wrap gap-3 justify-center">
+          {hasAnime && (
+            <WatchlistButton
+              animeSlug={article.shortcatAnimeId!}
+              animeTitle={animeTitle}
+              articleSlug={article.slug}
+              placement="post_article"
+            />
+          )}
+          {isUpcoming && (
+            <NotifyButton
+              animeTitle={hasAnime ? animeTitle : undefined}
+              articleSlug={article.slug}
+              placement="post_article"
+            />
+          )}
+        </div>
       </div>
+
+      {/* Scroll & read tracking */}
+      <ScrollTracker articleSlug={article.slug} />
+
+      {/* Sticky banners */}
+      <DownloadBanner articleSlug={article.slug} />
+      <SmartBanner articleSlug={article.slug} />
 
       {/* Related Articles */}
       {article.relatedArticles && article.relatedArticles.length > 0 && (
