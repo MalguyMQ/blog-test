@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SortieManga — Romance Anime Blog
 
-## Getting Started
+The content and SEO engine for [Shortcat](https://apps.apple.com/fr/app/shortcat-stream-short-anime/id6756181744). Built with Next.js 16, Tailwind CSS 4, and Sanity CMS.
 
-First, run the development server:
+## Quick Start (Local)
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). No configuration needed — the blog runs with built-in seed data when Sanity credentials are absent.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Build (Local)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+Copy `.env.example` to `.env` to customize:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | No | `placeholder` | Sanity project ID. Leave unset or `placeholder` to use seed data. |
+| `NEXT_PUBLIC_SANITY_DATASET` | No | `production` | Sanity dataset name. |
+| `NEXT_PUBLIC_POSTHOG_KEY` | No | — | PostHog project API key for analytics. |
+| `NEXT_PUBLIC_GA_ID` | No | — | Google Analytics 4 measurement ID. |
+| `REVALIDATE_SECRET` | No | — | Secret for the `/api/revalidate` ISR endpoint. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── page.tsx            # Homepage
+│   ├── layout.tsx          # Root layout (header, footer, analytics)
+│   ├── sitemap.ts          # Auto-generated XML sitemap
+│   ├── robots.ts           # robots.txt
+│   ├── api/revalidate/     # ISR cache revalidation endpoint
+│   └── {anime,review,guide,news}/
+│       ├── page.tsx         # Category listing
+│       ├── [slug]/page.tsx  # Article detail
+│       └── page/[page]/     # Paginated category pages
+├── components/             # React components
+│   ├── cta/                # Shortcat CTA components (deep links, banners)
+│   └── ...                 # Layout, article display, analytics
+└── lib/                    # Utilities
+    ├── queries.ts          # Sanity queries with seed data fallback
+    ├── seed-data.ts        # 9 sample articles for local dev
+    ├── seo.ts              # JSON-LD structured data builders
+    ├── analytics.ts        # PostHog event tracking
+    └── shortcat-links.ts   # App deep link + UTM URL builders
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Content Categories
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/anime` — Anime lists, rankings, recommendations
+- `/review` — Anime and manga reviews
+- `/guide` — Rewatch guides, beginner guides
+- `/news` — Industry news, release announcements
+
+## CMS Integration
+
+Connect to Sanity by setting `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` in `.env`. The blog automatically switches from seed data to live CMS content. Use the `/api/revalidate` endpoint with webhooks for ISR cache invalidation.
